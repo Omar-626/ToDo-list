@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@layer utilities {
+  input {
+    @apply text-lg m-2  outline-none border border-neutral-500 p-1.5
+  }
+  label {
+    @apply block
+  }
+    button{
+    @apply transition-all duration-300 text-xl p-2 rounded-md my-3
+  }
+    .enabled-btn {
+    @apply bg-green-700 cursor-pointer hover:bg-green-600
+  }
+    .disabled-btn {
+    @apply bg-gray-500 opacity-40 cursor-not-allowed 
+  }
+}
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
