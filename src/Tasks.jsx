@@ -1,19 +1,19 @@
 import { useState } from "react"
 const tasks = [{
     title: "asd",
-    details: "qweqwe",
+    details: "qweqسبشسيبيبشسيبشسيبشسيبشسيبشسيبشسيبسشيبwe",
     done: false,
     requierdDate: {
-        days: 0,
+        days: 45,
         hours: 4,
-        minutes: 0
+        minutes: 12
     },
     addingDate: {
         year: 2026,
         month: 1,
         day: 10,
         hours: 10,
-        minut: 45
+        minutes: 45
     }
 }]
 
@@ -78,22 +78,35 @@ function Tasks() {
             </div>
             }
 
-            <div id="tasks-list">{tasks.map((t, i) => (
-                <div key={i} className="text-right p-3 border border-amber-300 rounded-sm  flex justify-between">
+            {tasks.length > 0 && <div id="tasks-list">{tasks.map((t, i) => (
+                <div key={i} className="text-right p-3 border border-amber-300 rounded-sm">
 
-                    <div id="task-details" className="p-1">
-                        <h3 className="text-2xl font-bold border-b border-b-amber-400 w-fit p-1">{t.title}</h3>
-                        <p className="text-xl">{t.details}</p>
+                    <div id="task-wrapper" className="flex justify-between">
+
+                        <div id="task-details" className="p-1">
+                            <h3 className="text-2xl font-bold border-b border-b-amber-400 w-fit p-1">{t.title}</h3>
+                            <p className="text-xl">{t.details}</p>
+                        </div>
+
+                        <div id="task-btns">
+                            <button className="inline text-left"><i class="fa-solid fa-check"></i></button>
+                            <button className="inline text-left"><i class="fa-solid fa-file-pen"></i></button>
+                            <button className="inline text-left"><i class="fa-solid fa-trash"></i></button>
+                        </div>
                     </div>
 
-                    <div id="task-btns">
-                        <button className="inline text-left"><i class="fa-solid fa-check"></i></button>
-                        <button className="inline text-left"><i class="fa-solid fa-file-pen"></i></button>
-                        <button className="inline text-left"><i class="fa-solid fa-trash"></i></button>
-                    </div>
+                    <hr className="w-full  my-3" />
 
+                    <div id="task-date" className="flex justify-between">
+                        <p>تاريخ الانشاء: 10/1/2026</p>
+                        <p>الوقت المتبقي: {t.requierdDate.days > 0 && `${t.requierdDate.days}  يوم , `}
+                            {t.requierdDate.hours > 0 && `${t.requierdDate.hours} ساعة `}
+                            {t.requierdDate.minutes > 0 && ` , ${t.requierdDate.minutes} دقيقة `}
+                        </p>
+                    </div>
                 </div>
             ))}</div>
+            }
         </main>
     )
 }
