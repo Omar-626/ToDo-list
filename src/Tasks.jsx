@@ -1,6 +1,23 @@
+import { useState } from "react"
 // const tasks = []
 
+
+
+
+
+
+
+
 function Tasks() {
+
+    const [days, setDays] = useState(0)
+
+    const handleDays = (e) => {
+        console.log(+e.target.value)
+        setDays(+e.target.value)
+    }
+
+
     return (
         <main className="border border-blue-500 p-5 rounded-md">
             <h2 className="text-4xl">مهامي</h2>
@@ -12,11 +29,11 @@ function Tasks() {
                     <input type="text" id="task-details" placeholder="تفاصيل المهمة" />
                     <div id="required-time">
                         <label htmlFor="days">أيام</label>
-                        <input id="days" type="number" min={0} step={1} />
+                        <input onChange={handleDays} dir="ltr" id="days" type="number" min={0} step={1} value={days} />
                         <label htmlFor="hours">ساعات</label>
-                        <input id="hours" type="number" min={0} step={1} />
+                        <input dir="ltr" id="hours" type="number" min={0} step={1} />
                         <label htmlFor="minutes">دقائق</label>
-                        <input id="minutes" type="number" min={0} step={1} />
+                        <input dir="ltr" id="minutes" type="number" min={0} step={1} />
                     </div>
                 </form>
             </div>
