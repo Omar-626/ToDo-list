@@ -1,14 +1,30 @@
 import { useState } from "react"
-// const tasks = []
-
-
-
-
-
+const tasks = [{
+    title: "asd",
+    details: "qweqwe",
+    done: false,
+    requierdDate: {
+        days: 0,
+        hours: 4,
+        minutes: 0
+    },
+    addingDate: {
+        year: 2026,
+        month: 1,
+        day: 10,
+        hours: 10,
+        minut: 45
+    }
+}]
 
 
 
 function Tasks() {
+
+    const [isAddingVisible, setIsAddingVisible] = useState(false)
+    const handleAddingVisibilty = () => {
+        isAddingVisible ? setIsAddingVisible(false) : setIsAddingVisible(true)
+    }
 
     const [days, setDays] = useState(0)
     const [hours, setHours] = useState(0)
@@ -31,18 +47,17 @@ function Tasks() {
 
     return (
         <main className="border border-blue-500 p-5 rounded-md">
-            <h2 className="text-4xl">مهامي</h2>
+            <h1 className="text-4xl">مهامي</h1>
             <hr className="my-5 mx-auto w-1/2" />
 
-            <button className="bg-blue-950 cursor-pointer hover:bg-blue-900">اضغط هنا لاضافة مهمة</button>
-
-            <div id="add-task" className="p-5 hidden">
+            <button onClick={handleAddingVisibilty} className="bg-blue-950 cursor-pointer hover:bg-blue-900">اضغط هنا لاضافة مهمة جديدة</button>
+            {isAddingVisible && <div id="add-task" className="p-5">
                 <form action="">
                     <input className="block w-full" type="text" id="task-title" placeholder="عنوان المهمة" />
                     <input className="block w-full" type="text" id="task-details" placeholder="تفاصيل المهمة" />
                     <hr className="my-5 mx-auto w-1/2" />
 
-                    <h3 className="text-2xl">الوقت المحدد لانهاء المهمة</h3>
+                    <h2 className="text-2xl">الوقت المحدد لانهاء المهمة</h2>
                     <hr className="my-5 mx-auto w-1/2" />
                     <div id="required-time" className="flex items-center">
                         <div id="days-wrapper">
@@ -61,7 +76,24 @@ function Tasks() {
                 </form>
                 <button className="enabled-btn">اضافة</button>
             </div>
-            <div id="tasks-list"></div>
+            }
+
+            <div id="tasks-list">{tasks.map((t, i) => (
+                <div key={i} className="text-right p-3 border border-amber-300 rounded-sm  flex justify-between">
+
+                    <div id="task-details" className="p-1">
+                        <h3 className="text-2xl font-bold border-b border-b-amber-400 w-fit p-1">{t.title}</h3>
+                        <p className="text-xl">{t.details}</p>
+                    </div>
+
+                    <div id="task-btns">
+                        <button className="inline text-left"><i class="fa-solid fa-check"></i></button>
+                        <button className="inline text-left"><i class="fa-solid fa-file-pen"></i></button>
+                        <button className="inline text-left"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+
+                </div>
+            ))}</div>
         </main>
     )
 }

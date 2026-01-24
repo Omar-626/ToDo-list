@@ -16,6 +16,9 @@
     .disabled-btn {
     @apply bg-gray-500 opacity-40 cursor-not-allowed 
   }
+  i {
+    @apply text-sm
+  }
 }
 
 :root {
