@@ -89,9 +89,9 @@ function Tasks() {
                         </div>
 
                         <div id="task-btns">
-                            <button className="inline text-left"><i class="fa-solid fa-check"></i></button>
-                            <button className="inline text-left"><i class="fa-solid fa-file-pen"></i></button>
-                            <button className="inline text-left"><i class="fa-solid fa-trash"></i></button>
+                            <button className="inline items-center text-left border border-amber-200 w-8.5 h-8.5 rounded-full"><i className="text-gray-500 hover:text-green-600 fa-solid fa-check"></i></button>
+                            <button className="inline items-center text-left border border-amber-200 w-8.5 h-8.5 rounded-full"><i className="fa-solid fa-file-pen hover:text-neutral-400"></i></button>
+                            <button className="inline items-center text-left border border-amber-200 w-8.5 h-8.5 rounded-full"><i className="text-red-500 hover:text-red-700 fa-solid fa-trash"></i></button>
                         </div>
                     </div>
 

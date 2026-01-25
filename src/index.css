@@ -17,7 +17,7 @@
     @apply bg-gray-500 opacity-40 cursor-not-allowed 
   }
   i {
-    @apply text-sm
+    @apply text-xs transition-all duration-300 self-center
   }
 }
 
