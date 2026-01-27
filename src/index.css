@@ -8,7 +8,7 @@
     @apply block
   }
     button{
-    @apply transition-all duration-300 text-xl p-2 rounded-md my-3
+    @apply transition-all duration-300 text-xl p-2 rounded-md my-3 cursor-pointer
   }
     .enabled-btn {
     @apply bg-green-700 cursor-pointer hover:bg-green-600
@@ -21,6 +21,10 @@
   }
   .done-task{
     @apply bg-green-600 text-white
+  }
+
+  .delete-btns{
+    @apply p-3 m-7 mx-5 rounded-md
   }
   
 }

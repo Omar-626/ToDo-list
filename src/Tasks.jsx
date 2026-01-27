@@ -13,6 +13,9 @@ function Tasks() {
     const [taskDetails, setTaskDetails] = useState("")
 
     const submitBtnRef = useRef(null)
+    const modalRef = useRef(null)
+
+
     const [isAddingVisible, setIsAddingVisible] = useState(false)
     const handleAddingVisibilty = () => {
         isAddingVisible ? setIsAddingVisible(false) : setIsAddingVisible(true)
@@ -58,11 +61,31 @@ function Tasks() {
         }
     }
 
+    const [deletedTaskIndex, setDeletedTaskIndex] = useState(-1)
+    const [deletedTaskTitle, setDeletedTaskTitle] = useState("")
+    const [yPosition, setYPosition] = useState(0)
+    const [height, setHeight] = useState(0)
 
-    const handleDeleteBtn = (i) => {
+
+    const handleDeleteBtn = (t, i) => {
+        setYPosition(window.scrollY)
+        setHeight(window.innerHeight)
+        setDeletedTaskIndex(i)
+        setDeletedTaskTitle(t.title)
+        setTimeout(() => {
+            if (modalRef.current) {
+                modalRef.current.showModal()
+            }
+        }, 10)
+
+
+    }
+
+    const handleConfirmDeleteBtn = () => {
         setTasks(prevTasks => prevTasks.filter((task, index) =>
-            index !== i
+            index !== deletedTaskIndex
         ))
+        modalRef.current.close()
     }
 
     const handleDoneBtn = (index) => {
@@ -73,11 +96,11 @@ function Tasks() {
                     : task
             )
         )
-        console.log(tasks)
     }
 
 
     return (
+
         <main className="border border-blue-400 p-5 rounded-md">
             <h1 className="text-4xl">مهامي</h1>
             <hr className="my-5 mx-auto w-1/2" />
@@ -96,7 +119,7 @@ function Tasks() {
             }
 
             {tasks.length > 0 && <div id="tasks-list">{tasks.map((t, i) => (
-                <div key={i} className="text-right m-3 p-3 border border-blue-900 rounded-sm">
+                <div key={i} className="w-full text-right my-3 p-3 border border-blue-900 rounded-sm">
 
                     <div id="task-wrapper" className="flex justify-between items-center">
 
@@ -106,10 +129,9 @@ function Tasks() {
                         </div>
 
                         <div id="task-btns">
-                            <div onClick={() => handleDoneBtn(i)} className={`icons done-btn border-green-600 hover:text-green-600
-    ${t.done ? "done-task" : ""}`}> <i className="  fa-solid fa-check"></i></div>
+                            <div onClick={() => handleDoneBtn(i)} className={`icons done-btn border-green-600 hover:text-green-600${t.done ? "done-task" : ""}`}> <i className="  fa-solid fa-check"></i></div>
                             <div className="icons border-blue-400 hover:text-blue-400">  <i className="fa-solid fa-file-pen "></i></div>
-                            <div onClick={() => handleDeleteBtn(i)} id="delete-btn" className="icons border-red-400 hover:text-red-400"><i className=" fa-solid fa-trash"></i></div>
+                            <div onClick={() => handleDeleteBtn(t, i)} id="delete-btn" className="icons border-red-400 hover:text-red-400"><i className=" fa-solid fa-trash"></i></div>
                         </div>
                     </div>
 
@@ -120,9 +142,19 @@ function Tasks() {
                         {t.taskDuration > 0 && <p>المدة: {t.taskDuration} أيام</p>}
                     </div>
                 </div>
-            ))}</div>
+            ))}
+
+            </div>
             }
+            <dialog className={`border border-red-500 p-4 rounded-md absolute top-0 w-2/3 mx-auto`}
+                style={{ top: yPosition + height - height / 2 }} ref={modalRef}>
+                <p className="text-2xl mt-5">هل أنت متأكد أنك تريد حذف مهمة {deletedTaskTitle} ؟</p>
+                <button onClick={handleConfirmDeleteBtn} className=" delete-btns bg-red-700 border border-red-700 hover:bg-red-800">نعم</button>
+                <button onClick={() => modalRef.current.close()} className="delete-btns bg-green-700 border border-green-700 hover:bg-green-800">لا</button>
+            </dialog>
         </main>
+
+
     )
 }
 
