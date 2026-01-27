@@ -23,8 +23,20 @@
     @apply bg-green-600 text-white
   }
 
-  .delete-btns{
+  .dialog-btns{
     @apply p-3 m-7 mx-5 rounded-md
+  }
+
+  .dialogs {
+    @apply p-4 rounded-md absolute top-0 w-2/3 mx-auto
+  }
+
+  .red-btns {
+  @apply bg-red-700 border border-red-700 hover:bg-red-800
+  }
+
+  .green-btns{
+    @apply bg-green-700 border border-green-700 hover:bg-green-800
   }
   
 }

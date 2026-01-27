@@ -13,7 +13,8 @@ function Tasks() {
     const [taskDetails, setTaskDetails] = useState("")
 
     const submitBtnRef = useRef(null)
-    const modalRef = useRef(null)
+    const delModalRef = useRef(null)
+    const editModalRef = useRef(null)
 
 
     const [isAddingVisible, setIsAddingVisible] = useState(false)
@@ -61,8 +62,8 @@ function Tasks() {
         }
     }
 
-    const [deletedTaskIndex, setDeletedTaskIndex] = useState(-1)
-    const [deletedTaskTitle, setDeletedTaskTitle] = useState("")
+    const [selectedTaskIndex, setSelectedTaskIndex] = useState(-1)
+    const [selectedTaskTitle, setSelectedTaskTitle] = useState("")
     const [yPosition, setYPosition] = useState(0)
     const [height, setHeight] = useState(0)
 
@@ -70,11 +71,11 @@ function Tasks() {
     const handleDeleteBtn = (t, i) => {
         setYPosition(window.scrollY)
         setHeight(window.innerHeight)
-        setDeletedTaskIndex(i)
-        setDeletedTaskTitle(t.title)
+        setSelectedTaskIndex(i)
+        setSelectedTaskTitle(t.title)
         setTimeout(() => {
-            if (modalRef.current) {
-                modalRef.current.showModal()
+            if (delModalRef.current) {
+                delModalRef.current.showModal()
             }
         }, 10)
 
@@ -83,9 +84,35 @@ function Tasks() {
 
     const handleConfirmDeleteBtn = () => {
         setTasks(prevTasks => prevTasks.filter((task, index) =>
-            index !== deletedTaskIndex
+            index !== selectedTaskIndex
         ))
-        modalRef.current.close()
+        delModalRef.current.close()
+    }
+
+    const handleEditBtn = (i) => {
+        setYPosition(window.scrollY)
+        setHeight(window.innerHeight)
+        setSelectedTaskIndex(i)
+        setTimeout(() => {
+            if (editModalRef.current) {
+                editModalRef.current.showModal()
+            }
+        }, 10)
+    }
+
+    const handleConfirmEditBtn = () => {
+        setTasks(prevTasks =>
+            prevTasks.map((task, index) =>
+                index === selectedTaskIndex ?
+                    {
+                        ...task, title: taskTitle != "" ? taskTitle : task.title,
+                        details: taskDetails != "" ? taskDetails : task.details
+                    } : task
+            )
+        )
+        setTaskTitle("")
+        setTaskDetails("")
+        editModalRef.current.close()
     }
 
     const handleDoneBtn = (index) => {
@@ -99,6 +126,8 @@ function Tasks() {
     }
 
 
+
+
     return (
 
         <main className="border border-blue-400 p-5 rounded-md">
@@ -108,7 +137,7 @@ function Tasks() {
             <button onClick={handleAddingVisibilty} className="bg-blue-950 cursor-pointer hover:bg-blue-900">اضغط هنا لاضافة مهمة جديدة</button>
             {isAddingVisible && <div id="add-task" className="p-5">
                 <form action="">
-                    <input onChange={(e) => setTaskTitle(e.target.value)} type="text" id="task-title" placeholder="عنوان المهمة" value={taskTitle} />
+                    <input onChange={(e) => setTaskTitle(e.target.value)} type="text" id="task-title" placeholder="اسم المهمة" value={taskTitle} />
                     <input onChange={(e) => setTaskDetails(e.target.value)} type="text" id="task-details" placeholder="تفاصيل المهمة" value={taskDetails} />
                     <input inputMode="numeric" onChange={handleDuration} type="text" id="task-duration" placeholder="المدة (بالأيام)" value={duration} />
 
@@ -130,7 +159,7 @@ function Tasks() {
 
                         <div id="task-btns">
                             <div onClick={() => handleDoneBtn(i)} className={`icons done-btn border-green-600 hover:text-green-600${t.done ? "done-task" : ""}`}> <i className="  fa-solid fa-check"></i></div>
-                            <div className="icons border-blue-400 hover:text-blue-400">  <i className="fa-solid fa-file-pen "></i></div>
+                            <div onClick={() => handleEditBtn(i)} className="icons border-blue-400 hover:text-blue-400">  <i className="fa-solid fa-file-pen "></i></div>
                             <div onClick={() => handleDeleteBtn(t, i)} id="delete-btn" className="icons border-red-400 hover:text-red-400"><i className=" fa-solid fa-trash"></i></div>
                         </div>
                     </div>
@@ -146,11 +175,18 @@ function Tasks() {
 
             </div>
             }
-            <dialog className={`border border-red-500 p-4 rounded-md absolute top-0 w-2/3 mx-auto`}
-                style={{ top: yPosition + height - height / 2 }} ref={modalRef}>
-                <p className="text-2xl mt-5">هل أنت متأكد أنك تريد حذف مهمة {deletedTaskTitle} ؟</p>
-                <button onClick={handleConfirmDeleteBtn} className=" delete-btns bg-red-700 border border-red-700 hover:bg-red-800">نعم</button>
-                <button onClick={() => modalRef.current.close()} className="delete-btns bg-green-700 border border-green-700 hover:bg-green-800">لا</button>
+            <dialog id="delete-message" className={`dialogs border border-red-500 `}
+                style={{ top: yPosition + height - height / 2 }} ref={delModalRef}>
+                <p className="text-2xl mt-5">هل أنت متأكد أنك تريد حذف مهمة {selectedTaskTitle} ؟</p>
+                <button onClick={handleConfirmDeleteBtn} className=" dialog-btns red-btns">نعم</button>
+                <button onClick={() => delModalRef.current.close()} className="dialog-btns green-btns">لا</button>
+            </dialog>
+            <dialog id="eidt-message" className={`dialogs border border-blue-500 `}
+                ref={editModalRef} style={{ top: yPosition + height - height / 2, overflow: "hidden" }} >
+                <input onChange={(e) => setTaskTitle(e.target.value)} type="text" placeholder="أدخل الاسم الجديد للمهمة" value={taskTitle} />
+                <input onChange={(e) => setTaskDetails(e.target.value)} type="text" placeholder="أدخل التفاصيل الجديدة للمهمة" value={taskDetails} />
+                <button onClick={handleConfirmEditBtn} className="dialog-btns green-btns">موافق</button>
+                <button onClick={() => { editModalRef.current.close(), setTaskTitle(""), setTaskDetails("") }} className="dialog-btns red-btns">الغاء</button>
             </dialog>
         </main>
 
