@@ -2,7 +2,7 @@
 
 @layer utilities {
   input {
-    @apply text-lg m-2  outline-none border border-neutral-500 p-1.5
+    @apply text-lg m-2  outline-none border border-neutral-500 p-1.5 block w-full
   }
   label {
     @apply block
@@ -16,9 +16,13 @@
     .disabled-btn {
     @apply bg-gray-500 opacity-40 cursor-not-allowed 
   }
-  i {
-    @apply text-xs transition-all duration-300 self-center
+  .icons {
+    @apply transition-all duration-300 m-4 border rounded-full p-2 flex justify-center
   }
+  .done-task{
+    @apply bg-green-600 text-white
+  }
+  
 }
 
 :root {
