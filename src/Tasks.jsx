@@ -12,6 +12,8 @@ function Tasks() {
     const [taskTitle, setTaskTitle] = useState("")
     const [taskDetails, setTaskDetails] = useState("")
 
+    const [display, setDisplay] = useState("all")
+
     const submitBtnRef = useRef(null)
     const delModalRef = useRef(null)
     const editModalRef = useRef(null)
@@ -147,31 +149,40 @@ function Tasks() {
             </div>
             }
 
-            {tasks.length > 0 && <div id="tasks-list">{tasks.map((t, i) => (
-                <div key={i} className="w-full text-right my-3 p-3 border border-blue-900 rounded-sm">
-
-                    <div id="task-wrapper" className="flex justify-between items-center">
-
-                        <div id="task-details" className="py-1 pl-4">
-                            <h3 className="text-2xl font-bold border-b border-b-blue-500 w-fit py-3">{t.title}</h3>
-                            <p className="text-xl py-1">{t.details}</p>
-                        </div>
-
-                        <div id="task-btns">
-                            <div onClick={() => handleDoneBtn(i)} className={`icons done-btn border-green-600 hover:text-green-600${t.done ? "done-task" : ""}`}> <i className="  fa-solid fa-check"></i></div>
-                            <div onClick={() => handleEditBtn(i)} className="icons border-blue-400 hover:text-blue-400">  <i className="fa-solid fa-file-pen "></i></div>
-                            <div onClick={() => handleDeleteBtn(t, i)} id="delete-btn" className="icons border-red-400 hover:text-red-400"><i className=" fa-solid fa-trash"></i></div>
-                        </div>
-                    </div>
-
-                    <hr className="w-full  my-3" />
-
-                    <div id="task-date" className="flex justify-between">
-                        <p className="pl-8">تاريخ الانشاء: {t.day}/{t.month}/{t.year}</p>
-                        {t.taskDuration > 0 && <p>المدة: {t.taskDuration} أيام</p>}
-                    </div>
+            {tasks.length > 0 && <div id="tasks-list">
+                <div id="display-btns">
+                    <button onClick={() => setDisplay("all")} className={`display-btn hover:text-blue-500 ${display === "all" ? "bg-blue-500 text-white hover:text-white" : ""}`}>الكل</button>
+                    <button onClick={() => setDisplay("done")} className={`display-btn border-l border-r rounded-none hover:text-green-600 hover:border-white ${display === "done" ? "bg-green-950 text-white hover:text-white" : ""} `}>منجز</button>
+                    <button onClick={() => setDisplay("undone")} className={`display-btn hover:text-red-600 ${display === "undone" ? "bg-red-950 text-white hover:text-white" : ""} `}>غير منجز</button>
                 </div>
-            ))}
+                {tasks.filter((t) => {
+                    return display === "all" ? true :
+                        display === "done" ? t.done : !t.done
+                }).map((t, i) => (
+                    <div key={i} className="w-full text-right my-3 p-3 border border-blue-900 rounded-sm">
+
+                        <div id="task-wrapper" className="flex justify-between items-center">
+
+                            <div id="task-details" className="py-1 pl-4">
+                                <h3 className="text-2xl font-bold border-b border-b-blue-500 w-fit py-3">{t.title}</h3>
+                                <p className="text-xl py-1">{t.details}</p>
+                            </div>
+
+                            <div id="task-btns">
+                                <div onClick={() => handleDoneBtn(i)} className={`icons done-btn border-green-600 hover:text-green-600 ${t.done ? "done-task" : ""}`}> <i className="  fa-solid fa-check"></i></div>
+                                <div onClick={() => handleEditBtn(i)} className="icons border-blue-400 hover:text-blue-400">  <i className="fa-solid fa-file-pen "></i></div>
+                                <div onClick={() => handleDeleteBtn(t, i)} id="delete-btn" className="icons border-red-400 hover:text-red-400"><i className=" fa-solid fa-trash"></i></div>
+                            </div>
+                        </div>
+
+                        <hr className="w-full  my-3" />
+
+                        <div id="task-date" className="flex justify-between">
+                            <p className="pl-8">تاريخ الانشاء: {t.day}/{t.month}/{t.year}</p>
+                            {t.taskDuration > 0 && <p>المدة: {t.taskDuration} أيام</p>}
+                        </div>
+                    </div>
+                ))}
 
             </div>
             }
