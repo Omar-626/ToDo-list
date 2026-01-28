@@ -171,9 +171,10 @@ function Tasks() {
                 </div>
                 {tasks.filter((t) => {
                     return display === "all" ? true :
-                        display === "done" ? t.done : !t.done
-                }).map((t, i) => (
-                    <div key={i} className="w-full text-right my-3 p-3 border border-blue-900 rounded-sm">
+                        display === "done" ? t.done : display === "undone" ? !t.done : false
+                }).map((t) => (
+
+                    <div key={tasks.indexOf(t)} className="w-full text-right my-3 p-3 border border-blue-900 rounded-sm">
 
                         <div id="task-wrapper" className="flex justify-between items-center">
 
@@ -183,9 +184,9 @@ function Tasks() {
                             </div>
 
                             <div id="task-btns">
-                                <div onClick={() => handleDoneBtn(i)} className={`icons done-btn border-green-600 hover:text-green-600 ${t.done ? "done-task" : ""}`}> <i className="  fa-solid fa-check"></i></div>
-                                <div onClick={() => handleEditBtn(i)} className="icons border-blue-400 hover:text-blue-400">  <i className="fa-solid fa-file-pen "></i></div>
-                                <div onClick={() => handleDeleteBtn(t, i)} id="delete-btn" className="icons border-red-400 hover:text-red-400"><i className=" fa-solid fa-trash"></i></div>
+                                <div onClick={() => handleDoneBtn(tasks.indexOf(t))} className={`icons done-btn border-green-600 hover:text-green-600 ${t.done ? "done-task" : ""}`}> <i className="  fa-solid fa-check"></i></div>
+                                <div onClick={() => handleEditBtn(tasks.indexOf(t))} className="icons border-blue-400 hover:text-blue-400">  <i className="fa-solid fa-file-pen "></i></div>
+                                <div onClick={() => handleDeleteBtn(t, tasks.indexOf(t))} id="delete-btn" className="icons border-red-400 hover:text-red-400"><i className=" fa-solid fa-trash"></i></div>
                             </div>
                         </div>
 
