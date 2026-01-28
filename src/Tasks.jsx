@@ -7,12 +7,18 @@ function Tasks() {
 
 
 
-    const [tasks, setTasks] = useState([])
+    const [tasks, setTasks] = useState(() => {
+        const storedTasks = localStorage.getItem("stored-tasks")
+        return storedTasks ? JSON.parse(storedTasks) : []
+    })
     const [currentTask, setCurrentTask] = useState({})
     const [taskTitle, setTaskTitle] = useState("")
     const [taskDetails, setTaskDetails] = useState("")
 
-    const [display, setDisplay] = useState("all")
+    const [display, setDisplay] = useState(() => {
+        const storedDisplay = localStorage.getItem("stored-display")
+        return storedDisplay ? storedDisplay : "all"
+    })
 
     const submitBtnRef = useRef(null)
     const delModalRef = useRef(null)
@@ -126,6 +132,14 @@ function Tasks() {
             )
         )
     }
+
+    useEffect(() => {
+        localStorage.setItem("stored-tasks", JSON.stringify(tasks))
+    }, [tasks])
+
+    useEffect(() => {
+        localStorage.setItem("stored-display", display)
+    }, [display])
 
 
 
