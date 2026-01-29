@@ -146,7 +146,7 @@ function Tasks() {
 
     return (
 
-        <main style={{ maxHeight: "100vh", overflow: "scroll" }} className="border border-blue-400 p-5 rounded-md">
+        <main style={{ maxHeight: "85vh", overflow: "scroll" }} className="border border-blue-400 p-5 rounded-md">
             <h1 className="text-4xl">مهامي</h1>
             <hr className="my-5 mx-auto w-1/2" />
 
