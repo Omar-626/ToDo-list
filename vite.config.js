@@ -12,4 +12,5 @@ export default defineConfig({
       },
     }),
   ],
+  base: "/Omar-626/ToDo-list"
 })
