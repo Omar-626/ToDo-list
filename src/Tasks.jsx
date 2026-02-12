@@ -72,13 +72,9 @@ function Tasks() {
 
     const [selectedTaskIndex, setSelectedTaskIndex] = useState(-1)
     const [selectedTaskTitle, setSelectedTaskTitle] = useState("")
-    const [yPosition, setYPosition] = useState(0)
-    const [height, setHeight] = useState(0)
 
 
     const handleDeleteBtn = (t, i) => {
-        setYPosition(window.scrollY)
-        setHeight(window.innerHeight)
         setSelectedTaskIndex(i)
         setSelectedTaskTitle(t.title)
         setTimeout(() => {
@@ -98,8 +94,6 @@ function Tasks() {
     }
 
     const handleEditBtn = (i) => {
-        setYPosition(window.scrollY)
-        setHeight(window.innerHeight)
         setSelectedTaskIndex(i)
         setTimeout(() => {
             if (editModalRef.current) {
@@ -159,7 +153,7 @@ function Tasks() {
 
                     <hr className="my-5 mx-auto w-3/4" />
                 </form>
-                <button ref={submitBtnRef} onClick={handleSubmitBtn} id="submit-btn" className="disabled-btn">اضافة</button>
+                <button ref={submitBtnRef} onClick={handleSubmitBtn} id="submit-btn" className="disabled-btn w-1/2 mx-auto text-xl block">اضافة</button>
             </div>
             }
 
@@ -202,13 +196,24 @@ function Tasks() {
             </div>
             }
             <dialog id="delete-message" className={`dialogs border border-red-500 `}
-                style={{ top: yPosition + height - height / 2 }} ref={delModalRef}>
+                style={{
+                    position: "fixed",
+                    top: "50%",
+                    left: "50%",
+                    transform: "translate(-50%, -50%)"
+                }} ref={delModalRef}>
                 <p className="text-2xl mt-5">هل أنت متأكد أنك تريد حذف مهمة {selectedTaskTitle} ؟</p>
                 <button onClick={handleConfirmDeleteBtn} className=" dialog-btns red-btns">نعم</button>
                 <button onClick={() => delModalRef.current.close()} className="dialog-btns green-btns">لا</button>
             </dialog>
             <dialog id="eidt-message" className={`dialogs border border-blue-500 `}
-                ref={editModalRef} style={{ top: yPosition + height - height / 2, overflow: "hidden" }} >
+                ref={editModalRef} style={{
+                    position: "fixed",
+                    top: "50%",
+                    left: "50%",
+                    transform: "translate(-50%, -50%)",
+                    overflow: "hidden"
+                }} >
                 <input onChange={(e) => setTaskTitle(e.target.value)} type="text" placeholder="أدخل الاسم الجديد للمهمة" value={taskTitle} />
                 <input onChange={(e) => setTaskDetails(e.target.value)} type="text" placeholder="أدخل التفاصيل الجديدة للمهمة" value={taskDetails} />
                 <button onClick={handleConfirmEditBtn} className="dialog-btns green-btns">موافق</button>
